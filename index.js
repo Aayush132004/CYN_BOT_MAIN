@@ -204,11 +204,13 @@ function runPythonScript(name, scriptFile, args = []) {
 
 // APIs
 app.get("/start-monitor", (req, res) => {
+  console.log("Starting monitor.py");
   res.send(runPythonScript("monitor", "monitor.py"));
 });
 
 app.get("/stop-monitor", (req, res) => {
   if (processes.monitor) {
+    console.log("Stopping monitor.py");
     processes.monitor.kill("SIGTERM");
     processes.monitor = null;
     return res.send({ success: "monitor.py stopped" });
@@ -221,6 +223,7 @@ app.post("/start-bot-monitor-dynamic", (req, res) => {
   if (!users || !Array.isArray(users) || users.length === 0) {
     return res.status(400).send({ error: "No users provided." });
   }
+  console.log("Starting bot_monitor.py for users:");
   res.send(runPythonScript("bot_monitor", "bot_monitor.py", users));
 });
 
